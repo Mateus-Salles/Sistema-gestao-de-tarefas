@@ -5,6 +5,7 @@ import { pegarUsuario, limparSessao } from "../services/sessao";
 function Layout() {
   const usuario = pegarUsuario();
   const navigate = useNavigate();
+  const ehAdmin = usuario?.nivel_acesso === "administrador";
 
   async function sair() {
     try {
@@ -26,8 +27,8 @@ function Layout() {
           <NavLink to="/clientes" className="nav-link">Clientes</NavLink>
           <NavLink to="/projetos" className="nav-link">Projetos</NavLink>
           <NavLink to="/tarefas" className="nav-link">Tarefas</NavLink>
-          <NavLink to="/usuarios" className="nav-link">Usuários</NavLink>
-          <NavLink to="/modelos" className="nav-link">Modelos</NavLink>
+          {ehAdmin && <NavLink to="/usuarios" className="nav-link">Usuários</NavLink>}
+          {ehAdmin && <NavLink to="/modelos" className="nav-link">Modelos</NavLink>}
         </div>
 
         <span className="text-white me-3">{usuario?.nome}</span>
